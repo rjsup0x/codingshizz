@@ -62,23 +62,15 @@ fn void Scene.spawn_enemy(&self, Vec3 position)
 	self.enemies.push(enemy);
 }
 
-fn void Scene.update(
-	&self,
-	Input* input,
-	float delta
-)
+fn void Scene.update(&self, Input* input, float delta)
 {
-	self.player.update(
-		input,
-		delta
-	);
+	self.player.update(input, delta);
 
 	self.camera.target = self.player.object.transform.position;
 
 	self.camera.rotation = self.player.object.transform.rotation;
 
 	self.camera.update();
-
 
 	foreach (usz i, &enemy : self.enemies)
 	{

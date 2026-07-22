@@ -34,15 +34,11 @@ fn void Player.load_assets(&self, AssetManager* assets)
 
 }
 
-fn void Player.update(
-	&self,
-	Input* input,
-	float delta
-)
+fn void Player.update(&self, Input* input, float delta)
 {
 	Vec3 movement = vec3::vec3_init(0,0,0);
 
-
+	// if player moves wasd
 	if(input.keys[(int)sdl::Scancode.W])
 	{
 		movement.z -= self.speed * delta;

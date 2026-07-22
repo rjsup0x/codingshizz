@@ -29,7 +29,7 @@ fn void Input.update(&self)
 {
 	self.mouse_delta_x = 0;
 	self.mouse_delta_y = 0;
-	
+
 	sdl::Event event;
 
 	while(sdl::pollEvent(&event)) {
@@ -59,6 +59,7 @@ fn void Input.update(&self)
 				break;
 			}
 
+			// if mouse is moving
 			case sdl::EventType.MOUSEMOTION:
 			{
 				self.mouse_delta_x =

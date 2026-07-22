@@ -46,22 +46,32 @@ fn int main(String[] args)
 	
 	// MATERIAL
 	
-	char[] pixels =
-	{
-		255,0,0,255,
-		0,255,0,255,
-		0,0,255,255,
-		255,255,0,255
-	};
+	// char[] pixels =
+	// {
+	// 	255,0,0,255,
+	// 	0,255,0,255,
+	// 	0,0,255,255,
+	// 	255,255,0,255
+	// };
 
-	Texture texture_test = texture::texture_create(2, 2, &pixels[0]);
-	assets.add_texture(texture_test);
+	// Texture texture_test = texture::texture_create(2, 2, &pixels[0]);
+	// assets.add_texture(texture_test);
 
+	//enemy texture
+	Texture enemy_texture = texture_loader::load_texture(
+		"Z:/codingshizz/engine/engine/src/engine/assets/textures/CaveMagma.png"
+	);
+
+	assets.add_texture(enemy_texture);
+
+	// player texture
 	Texture texture = texture_loader::load_texture(
-        "Z:/codingshizz/engine/engine/src/engine/assets/textures/wall.jpg"
+        "Z:/codingshizz/engine/engine/src/engine/assets/textures/CaveBush.png"
     );
 
 	assets.add_texture(texture);
+
+	// enemy mats
 
 	Material enemy_material = material::material_create(
 		assets.get_shader(0),
@@ -73,7 +83,7 @@ fn int main(String[] args)
 
 	assets.add_material(enemy_material);
 
-
+	// player mats
 	Material player_material = material::material_create(
 		assets.get_shader(0),
 		assets.get_texture(1),
