@@ -177,6 +177,14 @@ alias GlUniform1iFn =
         int value
     );
 
+alias GlUniform1fFn =
+    fn void(
+        GLint location,
+        float value
+    );
+
+GlUniform1fFn glUniform1f;
+
 
 GlGetUniformLocationFn glGetUniformLocation;
 

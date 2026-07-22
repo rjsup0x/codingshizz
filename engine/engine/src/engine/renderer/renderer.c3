@@ -78,6 +78,22 @@ fn void Renderer.draw(&self, GameObject* object, Camera* camera)
 	shader.set_vec3("lightPosition", 0, 5, 0);
 	shader.set_vec3("lightColour", 1, 1, 1);
 
+
+	// Camera position for specular lighting
+	shader.set_vec3(
+		"viewPosition",
+		camera.position.x,
+		camera.position.y,
+		camera.position.z
+	);
+
+
+// Material shininess
+	shader.set_float(
+		"shininess",
+		32.0
+	);
+
 	//
 	// DRAW
 	//

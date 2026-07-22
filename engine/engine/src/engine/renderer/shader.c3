@@ -65,3 +65,16 @@ fn void Shader.set_int(&self, String name, int value)
     int location = gl::glGetUniformLocation(self.id, name);
     gl::glUniform1i(location, value);
 }
+
+fn void Shader.set_float(&self, char* name, float value)
+{
+    int location = gl::glGetUniformLocation(
+        self.id,
+        name
+    );
+
+    gl::glUniform1f(
+        location,
+        value
+    );
+}
