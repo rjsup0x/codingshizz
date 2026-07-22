@@ -8,6 +8,7 @@ import engine::renderer::camera;
 import engine::renderer::renderer;
 import engine::assets::asset_manager;
 import engine::core::vec3;
+import engine::platform::input;
 
 struct Scene
 {
@@ -34,12 +35,22 @@ fn void Scene.destroy(&self)
 
 fn void Scene.load_assets(&self, AssetManager* assets)
 {
-	self.player.load_assets(assets);
+    // Player uses wall.jpg
+    self.player.load_assets(assets);
+	// mesh 0 is just a default cube
+    self.player.object.renderer.mesh = assets.get_mesh(0);
+	// material 1 is wall.jpg
+    self.player.object.renderer.material = assets.get_material(1);
 
-	foreach (usz i, &enemy : self.enemies)
-	{
-		enemy.load_assets(assets);
-	}
+    // Enemies use debug texture
+    foreach (usz i, &enemy : self.enemies)
+    {
+        enemy.load_assets(assets);
+		// mesh 0 is just a default cube
+        enemy.object.renderer.mesh = assets.get_mesh(0);
+		// material 0 is just default from pixels in main
+        enemy.object.renderer.material = assets.get_material(0);
+    }
 }
 
 fn void Scene.spawn_enemy(&self, Vec3 position)
@@ -51,11 +62,26 @@ fn void Scene.spawn_enemy(&self, Vec3 position)
 	self.enemies.push(enemy);
 }
 
-fn void Scene.update(&self, float delta)
+fn void Scene.update(
+	&self,
+	Input* input,
+	float delta
+)
 {
-	self.player.update(delta);
+	self.player.update(
+		input,
+		delta
+	);
 
-	foreach (usz i, &enemy : self.enemies) {
+	self.camera.target = self.player.object.transform.position;
+
+	self.camera.rotation = self.player.object.transform.rotation;
+
+	self.camera.update();
+
+
+	foreach (usz i, &enemy : self.enemies)
+	{
 		enemy.update(delta);
 	}
 }

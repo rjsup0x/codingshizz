@@ -59,3 +59,9 @@ fn void Shader.set_vec3(&self, char* name, float x, float y, float z)
 
 	gl::glUniform3f(location, x, y, z);
 }
+
+fn void Shader.set_int(&self, String name, int value)
+{
+    int location = gl::glGetUniformLocation(self.id, name);
+    gl::glUniform1i(location, value);
+}

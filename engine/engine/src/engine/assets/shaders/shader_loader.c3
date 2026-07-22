@@ -1,8 +1,10 @@
 module engine::assets::shader_loader;
 
 import engine::renderer::shader;
-import sdl;
 
+import std::io;
+
+import sdl;
 
 
 fn char* load_text(char* path)
@@ -35,9 +37,11 @@ fn Shader load_shader(
 		load_text(fragment_path);
 
 
+	io::printf("Loaded vertex from: %s and fragment from: %s\n", vertex_path, fragment_path);
 
 	if(vertex == null || fragment == null)
 	{
+		 io::printf("Failed loading shader:\n  %s\n  %s\n", vertex_path, fragment_path);
 		return {};
 	}
 

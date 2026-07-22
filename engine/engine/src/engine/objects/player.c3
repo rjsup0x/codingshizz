@@ -1,9 +1,13 @@
 module engine::objects::player;
 
+import sdl;
+
 import engine::core::game_object;
 import engine::core::vec3;
 
 import engine::assets::asset_manager;
+
+import engine::platform::input;
 
 struct Player
 {
@@ -30,9 +34,56 @@ fn void Player.load_assets(&self, AssetManager* assets)
 
 }
 
-fn void Player.update(&self, float delta)
+fn void Player.update(
+	&self,
+	Input* input,
+	float delta
+)
 {
-	// Vec3 movement = vec3::vec3_init(0, 0, self.speed * delta);
+	Vec3 movement = vec3::vec3_init(0,0,0);
 
-	// self.object.transform.position = self.object.transform.position.add(movement);
+
+	if(input.keys[(int)sdl::Scancode.W])
+	{
+		movement.z -= self.speed * delta;
+	}
+
+	if(input.keys[(int)sdl::Scancode.S])
+	{
+		movement.z += self.speed * delta;
+	}
+
+	if(input.keys[(int)sdl::Scancode.A])
+	{
+		movement.x -= self.speed * delta;
+	}
+
+	if(input.keys[(int)sdl::Scancode.D])
+	{
+		movement.x += self.speed * delta;
+	}
+
+
+	self.object.transform.position =
+		self.object.transform.position.add(movement);
+
+	float sensitivity = 0.002;
+
+
+	self.object.transform.rotation.y +=
+		input.mouse_delta_x * sensitivity;
+
+
+	self.object.transform.rotation.x +=
+		input.mouse_delta_y * sensitivity;
+
+	if(self.object.transform.rotation.x > 1.5)
+	{
+		self.object.transform.rotation.x = 1.5;
+	}
+
+	if(self.object.transform.rotation.x < -1.5)
+	{
+		self.object.transform.rotation.x = -1.5;
+	}
 }

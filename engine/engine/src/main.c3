@@ -43,19 +43,19 @@ fn int main(String[] args)
 	);
 	assets.add_shader(shader);
 
-	//
+	
 	// MATERIAL
-	//
-	// char[] pixels =
-	// {
-	// 	255,0,0,255,
-	// 	0,255,0,255,
-	// 	0,0,255,255,
-	// 	255,255,0,255
-	// };
+	
+	char[] pixels =
+	{
+		255,0,0,255,
+		0,255,0,255,
+		0,0,255,255,
+		255,255,0,255
+	};
 
-	// Texture texture = texture::texture_create_color(2, 2, &pixels[0]);
-	// assets.add_texture(texture);
+	Texture texture_test = texture::texture_create(2, 2, &pixels[0]);
+	assets.add_texture(texture_test);
 
 	Texture texture = texture_loader::load_texture(
         "Z:/codingshizz/engine/engine/src/engine/assets/textures/wall.jpg"
@@ -63,14 +63,26 @@ fn int main(String[] args)
 
 	assets.add_texture(texture);
 
-	Material material = material::material_create(
+	Material enemy_material = material::material_create(
 		assets.get_shader(0),
 		assets.get_texture(0),
-		vec3::vec3_init(1.0, 1.0, 1.0),
+		vec3::vec3_init(1,1,1),
 		0.0,
 		0.5
 	);
-	assets.add_material(material);
+
+	assets.add_material(enemy_material);
+
+
+	Material player_material = material::material_create(
+		assets.get_shader(0),
+		assets.get_texture(1),
+		vec3::vec3_init(1,1,1),
+		0.0,
+		0.5
+	);
+
+	assets.add_material(player_material);
 
 	//
 	// MESH
@@ -135,9 +147,9 @@ fn int main(String[] args)
 	//
 	// CREATE OBJECTS FIRST
 	//
-	scene.spawn_enemy(vec3::vec3_init(0, 0, -5));
-	scene.spawn_enemy((vec3::vec3_init(-3, 1, -5)));
-	scene.player.object.transform.position = vec3::vec3_init(2, 0, -5);
+	scene.spawn_enemy(vec3::vec3_init(-3, 0, -5));
+	scene.spawn_enemy((vec3::vec3_init(0, 0, -5)));
+	scene.player.object.transform.position = vec3::vec3_init(0,0,0);
 
 	//
 	// LOAD ASSETS AFTER OBJECT CREATION
@@ -150,7 +162,10 @@ fn int main(String[] args)
 
 		input.update();
 
-		scene.update(time.delta);
+		scene.update(
+			&input,
+			time.delta
+		);
 
 		renderer.begin();
 

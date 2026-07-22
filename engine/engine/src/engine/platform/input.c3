@@ -6,17 +6,30 @@ struct Input
 {
 	bool quit;
 	bool[512] keys;
+
+	float mouse_x;
+	float mouse_y;
+
+	float mouse_delta_x;
+	float mouse_delta_y;
 }
 
 fn Input input_create()
 {
+	sdl::setRelativeMouseMode(true);
+
 	return {
-		.quit = false
+		.quit = false,
+		.mouse_delta_x = 0,
+		.mouse_delta_y = 0
 	};
 }
 
 fn void Input.update(&self)
 {
+	self.mouse_delta_x = 0;
+	self.mouse_delta_y = 0;
+	
 	sdl::Event event;
 
 	while(sdl::pollEvent(&event)) {
@@ -43,6 +56,17 @@ fn void Input.update(&self)
 			case sdl::EventType.KEYUP:
 			{
 				self.keys[(int)event.key.keysym.scancode] = false;
+				break;
+			}
+
+			case sdl::EventType.MOUSEMOTION:
+			{
+				self.mouse_delta_x =
+					(float)event.motion.xrel;
+
+				self.mouse_delta_y =
+					(float)event.motion.yrel;
+
 				break;
 			}
 		}

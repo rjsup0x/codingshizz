@@ -137,3 +137,14 @@ fn Vec3 vec3_normalize(Vec3 v)
         v.z / length
     );
 }
+
+fn float sin(float value)
+{
+	return (float)math::sin(value);
+}
+
+
+fn float cos(float value)
+{
+	return (float)math::cos(value);
+}
