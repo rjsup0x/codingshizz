@@ -75,6 +75,8 @@ fn void Renderer.draw(&self, GameObject* object, Camera* camera)
 	shader.set_mat4("model", &model.data[0]);
 	shader.set_mat4("view", &camera.view.data[0]);
 	shader.set_mat4("projection", &camera.projection.data[0]);
+	shader.set_vec3("lightPosition", 0, 5, 0);
+	shader.set_vec3("lightColour", 1, 1, 1);
 
 	//
 	// DRAW

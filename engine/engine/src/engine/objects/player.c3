@@ -58,28 +58,28 @@ fn void Player.update(&self, Input* input, float delta)
 	{
 		movement.x += self.speed * delta;
 	}
-
+	
 
 	self.object.transform.position =
 		self.object.transform.position.add(movement);
 
-	float sensitivity = 0.002;
+	// float sensitivity = 0.002;
 
 
-	self.object.transform.rotation.y +=
-		input.mouse_delta_x * sensitivity;
+	// self.object.transform.rotation.y +=
+	// 	input.mouse_delta_x * sensitivity;
 
 
-	self.object.transform.rotation.x +=
-		input.mouse_delta_y * sensitivity;
+	// self.object.transform.rotation.x +=
+	// 	input.mouse_delta_y * sensitivity;
 
-	if(self.object.transform.rotation.x > 1.5)
-	{
-		self.object.transform.rotation.x = 1.5;
-	}
+	// if(self.object.transform.rotation.x > 1.5)
+	// {
+	// 	self.object.transform.rotation.x = 1.5;
+	// }
 
-	if(self.object.transform.rotation.x < -1.5)
-	{
-		self.object.transform.rotation.x = -1.5;
-	}
+	// if(self.object.transform.rotation.x < -1.5)
+	// {
+	// 	self.object.transform.rotation.x = -1.5;
+	// }
 }

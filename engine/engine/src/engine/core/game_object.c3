@@ -24,3 +24,12 @@ fn void GameObject.update(&self,float delta)
 {
 	self.transform.update();
 }
+
+// ensure objects are higher than the floor | swap with collisions later
+fn void GameObject.keep_above_floor(&self)
+{
+	if(self.transform.position.y < 1.0)
+	{
+		self.transform.position.y = 1.0;
+	}
+}

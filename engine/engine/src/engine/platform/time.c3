@@ -45,7 +45,7 @@ fn void Time.update(&self)
 	{
 		self.fps = (float)(self.frames / self.fps_timer);
 
-		io::printfn("FPS: %d", (int)self.fps);
+		// io::printfn("FPS: %d", (int)self.fps);
 
 		self.frames = 0;
 		self.fps_timer = 0;

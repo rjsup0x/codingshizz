@@ -9,10 +9,12 @@ import engine::renderer::renderer;
 import engine::assets::asset_manager;
 import engine::core::vec3;
 import engine::platform::input;
+import engine::objects::floor;
 
 struct Scene
 {
 	Player player;
+	Floor floor;
 	List{Enemy} enemies;
 	Camera camera;
 }
@@ -22,8 +24,10 @@ fn Scene scene_create()
 	Scene scene;
 
 	scene.player = player::player_create();
+	scene.floor = floor::floor_create();
 	scene.enemies.init(mem);
 	scene.camera = camera::create_camera();
+
 
 	return scene;
 }
@@ -35,6 +39,8 @@ fn void Scene.destroy(&self)
 
 fn void Scene.load_assets(&self, AssetManager* assets)
 {
+	// load the floor assets
+	self.floor.load_assets(assets);
     // Player uses wall.jpg
     self.player.load_assets(assets);
 	// mesh 0 is just a default cube
@@ -64,22 +70,46 @@ fn void Scene.spawn_enemy(&self, Vec3 position)
 
 fn void Scene.update(&self, Input* input, float delta)
 {
-	self.player.update(input, delta);
+    self.player.update(input, delta);
 
-	self.camera.target = self.player.object.transform.position;
+    self.player.object.keep_above_floor();
 
-	self.camera.rotation = self.player.object.transform.rotation;
 
-	self.camera.update();
+    // Mouse controls camera
+    self.camera.rotation.y +=
+        input.mouse_delta_x * 0.002;
 
-	foreach (usz i, &enemy : self.enemies)
-	{
-		enemy.update(delta);
-	}
+    self.camera.rotation.x +=
+        input.mouse_delta_y * 0.002;
+
+
+    // Clamp looking up/down
+    self.camera.rotation.x =
+        vec3::clamp(
+            self.camera.rotation.x,
+            -89,
+            89
+        );
+
+
+    // Camera follows player
+    self.camera.target =
+        self.player.object.transform.position;
+
+
+    self.camera.update();
+
+
+    foreach (usz i, &enemy : self.enemies)
+    {
+        enemy.update(delta);
+        enemy.object.keep_above_floor();
+    }
 }
 
 fn void Scene.render(&self, Renderer* renderer)
 {
+	renderer.draw(&self.floor.object, &self.camera);
 	renderer.draw(&self.player.object, &self.camera);
 
 	foreach (usz i, &enemy : self.enemies) {
